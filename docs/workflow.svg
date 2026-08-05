@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 980" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5b6b7b"/>
+    </marker>
+    <linearGradient id="top" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0ea5e9"/>
+      <stop offset="1" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="860" height="980" rx="14" fill="#0f172a"/>
+
+  <!-- Title -->
+  <text x="430" y="46" text-anchor="middle" fill="#f1f5f9" font-size="24" font-weight="700">AI Digital Identity — Login Flow</text>
+  <text x="430" y="72" text-anchor="middle" fill="#94a3b8" font-size="14">Rule-Based Risk Engine + Adaptive Authentication</text>
+
+  <!-- Step 1 -->
+  <g transform="translate(280,110)">
+    <rect width="300" height="52" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="150" y="22" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="600">1 · LOGIN</text>
+    <text x="150" y="40" text-anchor="middle" fill="#e2e8f0" font-size="13">Email + Password (bcrypt verify)</text>
+  </g>
+
+  <!-- Step 2 -->
+  <g transform="translate(280,190)">
+    <rect width="300" height="70" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="150" y="22" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="600">2 · CONTEXT COLLECTION</text>
+    <text x="150" y="40" text-anchor="middle" fill="#e2e8f0" font-size="12">Device · Browser · OS · IP · Geo-location</text>
+    <text x="150" y="57" text-anchor="middle" fill="#e2e8f0" font-size="12">Login time · Trusted device check</text>
+  </g>
+
+  <!-- Step 3 -->
+  <g transform="translate(280,288)">
+    <rect width="300" height="52" rx="10" fill="url(#top)"/>
+    <text x="150" y="22" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">3 · RISK ENGINE (AI)</text>
+    <text x="150" y="40" text-anchor="middle" fill="#e0f2fe" font-size="12">Score 0–100 from 10 weighted factors</text>
+  </g>
+
+  <!-- Branch line -->
+  <path d="M430 340 V360 H150 V378" fill="none" stroke="#5b6b7b" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M430 340 V360 H710 V378" fill="none" stroke="#5b6b7b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- LOW -->
+  <g transform="translate(20,392)">
+    <rect width="260" height="90" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="130" y="24" text-anchor="middle" fill="#4ade80" font-size="14" font-weight="700">LOW · 0–30</text>
+    <text x="130" y="46" text-anchor="middle" fill="#bbf7d0" font-size="12">PIN / Biometric check</text>
+    <text x="130" y="66" text-anchor="middle" fill="#86efac" font-size="12">ALLOW</text>
+    <text x="130" y="82" text-anchor="middle" fill="#bbf7d0" font-size="11">Trusted context (-45 to -45)</text>
+  </g>
+
+  <!-- MEDIUM -->
+  <g transform="translate(300,392)">
+    <rect width="260" height="90" rx="10" fill="#422006" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="130" y="24" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="700">MEDIUM · 31–70</text>
+    <text x="130" y="46" text-anchor="middle" fill="#fde68a" font-size="12">OTP — email / SMS / push</text>
+    <text x="130" y="66" text-anchor="middle" fill="#fde047" font-size="12">VERIFY → ALLOW</text>
+    <text x="130" y="82" text-anchor="middle" fill="#fde68a" font-size="11">e.g. new device +25, unknown loc +20</text>
+  </g>
+
+  <!-- HIGH -->
+  <g transform="translate(580,392)">
+    <rect width="260" height="90" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="1.5"/>
+    <text x="130" y="24" text-anchor="middle" fill="#f87171" font-size="14" font-weight="700">HIGH · 71–100</text>
+    <text x="130" y="46" text-anchor="middle" fill="#fecaca" font-size="12">Temporary BLOCK</text>
+    <text x="130" y="66" text-anchor="middle" fill="#fecaca" font-size="12">Owner approval required</text>
+    <text x="130" y="82" text-anchor="middle" fill="#fca5a5" font-size="11">e.g. suspicious IP +30, failed ×25</text>
+  </g>
+
+  <!-- Allow convergence -->
+  <path d="M150 482 V510 H430" fill="none" stroke="#5b6b7b" stroke-width="2"/>
+  <path d="M430 482 V510 H430" fill="none" stroke="#5b6b7b" stroke-width="2"/>
+  <path d="M710 482 V510 H710 V520 H430" fill="none" stroke="#5b6b7b" stroke-width="2"/>
+
+  <!-- HIGH approval -->
+  <g transform="translate(560,540)">
+    <rect width="280" height="64" rx="10" fill="#1e293b" stroke="#f87171" stroke-width="1.5"/>
+    <text x="140" y="22" text-anchor="middle" fill="#f87171" font-size="13" font-weight="600">OWNER APPROVAL DASHBOARD</text>
+    <text x="140" y="40" text-anchor="middle" fill="#e2e8f0" font-size="12">Approve → allow · Reject → block</text>
+    <text x="140" y="56" text-anchor="middle" fill="#94a3b8" font-size="11">User polls /check-status for decision</text>
+  </g>
+  <path d="M700 604 V630 H490" fill="none" stroke="#5b6b7b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Session -->
+  <g transform="translate(280,660)">
+    <rect width="300" height="70" rx="10" fill="url(#top)"/>
+    <text x="150" y="24" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">4 · SESSION ISSUED</text>
+    <text x="150" y="44" text-anchor="middle" fill="#e0f2fe" font-size="12">JWT access (15m) + refresh (7d)</text>
+    <text x="150" y="60" text-anchor="middle" fill="#e0f2fe" font-size="12">Trusted device auto-remembered</text>
+  </g>
+
+  <!-- DB -->
+  <g transform="translate(280,758)">
+    <rect width="300" height="118" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="150" y="24" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="600">5 · POSTGRESQL (7 TABLES)</text>
+    <text x="150" y="46" text-anchor="middle" fill="#e2e8f0" font-size="12">users · login_history</text>
+    <text x="150" y="64" text-anchor="middle" fill="#e2e8f0" font-size="12">trusted_devices · risk_reports</text>
+    <text x="150" y="82" text-anchor="middle" fill="#e2e8f0" font-size="12">approval_logs · notifications</text>
+    <text x="150" y="100" text-anchor="middle" fill="#e2e8f0" font-size="12">audit_logs (+ otp_codes)</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="430" y="932" text-anchor="middle" fill="#64748b" font-size="12">Each login attempt is logged with full context · every action is audited</text>
+</svg>

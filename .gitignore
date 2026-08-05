@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Builds
+dist/
+build/
+
+# Environment
+.env
+.env.local
+*.env
+
+# Logs
+*.log
+npm-debug.log*
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Firebase service account (keep out of source control)
+firebase-service-account.json
+*.pem
+
+# Debug utility (reads OTPs from the local DB) - dev-only, not for public repos
+backend/getotp.js
