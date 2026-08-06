@@ -7,7 +7,10 @@
 #   - delete the "databases" block below, and
 #   - set DATABASE_URL manually in the Render dashboard (Service -> Environment) to your
 #     cloud Postgres connection string (e.g. ...?sslmode=require). Do NOT paste it here.
-# NOTE 2: Replace CORS_ORIGIN / FRONTEND_URL with your real Vercel frontend URL before deploying.
+# NOTE 2: CORS_ORIGIN / FRONTEND_URL below point to the deployed Vercel frontend.
+# NOTE 3: The SMTP_* and MAIL_FROM variables (Brevo) are managed directly in the Render
+#   dashboard (Service -> Environment) and are intentionally NOT listed here, so a
+#   future blueprint sync never commits the Brevo key to git.
 
 databases:
   - name: ai-identity-db
@@ -37,19 +40,10 @@ services:
       - key: JWT_CHALLENGE_SECRET
         generateValue: true
       - key: CORS_ORIGIN
-        value: https://your-frontend.vercel.app
+        value: https://ai-digital-identity-management.vercel.app
       - key: FRONTEND_URL
-        value: https://your-frontend.vercel.app
+        value: https://ai-digital-identity-management.vercel.app
       - key: LOGIN_RATE_LIMIT_MAX
         value: "30"
       - key: OTP_EXPIRY_MINUTES
         value: "5"
-      # Add when you configure a real mail channel so OTPs actually reach users:
-      #   - key: SMTP_HOST
-      #   - key: SMTP_PORT
-      #   - key: SMTP_USER
-      #   - key: SMTP_PASS
-      #   - key: MAIL_FROM
-      # Optional push/SMS channels (see backend/.env.example):
-      #   TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_PHONE_NUMBER, SMS_ENABLED
-      #   FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL, FIREBASE_PRIVATE_KEY, FIREBASE_DATABASE_URL, PUSH_ENABLED

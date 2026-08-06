@@ -1,11 +1,20 @@
 require('dotenv').config();
 
+const defaultOrigin =
+  process.env.NODE_ENV === 'production'
+    ? 'https://ai-digital-identity-management.vercel.app'
+    : 'http://localhost:5173';
+
 const env = {
   nodeEnv: process.env.NODE_ENV || 'development',
   port: parseInt(process.env.PORT || '5000', 10),
   databaseUrl: process.env.DATABASE_URL || 'postgres://postgres:password@localhost:5432/ai_digital_identity',
-  corsOrigin: (process.env.CORS_ORIGIN || 'http://localhost:5173').split(',').map((s) => s.trim()),
-  frontendUrl: process.env.FRONTEND_URL || 'http://localhost:5173',
+  corsOrigin: (process.env.CORS_ORIGIN || defaultOrigin).split(',').map((s) => s.trim()),
+  frontendUrl: process.env.FRONTEND_URL || defaultOrigin,
+
+  autoSeed: process.env.AUTO_SEED !== 'false',
+  seedOwnerPassword: process.env.SEED_OWNER_PASSWORD || 'Owner@12345',
+  seedUserPassword: process.env.SEED_USER_PASSWORD || 'User@12345',
 
   jwt: {
     accessSecret: process.env.JWT_ACCESS_SECRET,

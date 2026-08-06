@@ -7,6 +7,7 @@ const env = require('./config/env');
 const { globalLimiter } = require('./middleware/rateLimiter');
 const { notFound, errorHandler } = require('./middleware/errorHandler');
 const { pool } = require('./config/db');
+const initDatabase = require('./database/init');
 
 const authRoutes = require('./routes/authRoutes');
 const riskRoutes = require('./routes/riskRoutes');
@@ -52,8 +53,9 @@ app.use(errorHandler);
 
 pool
   .query('SELECT NOW()')
-  .then(() => {
+  .then(async () => {
     console.log('[db] PostgreSQL connected');
+    await initDatabase();
     app.listen(env.port, () => {
       console.log(`[server] AI Digital Identity backend running on http://localhost:${env.port}`);
     });
