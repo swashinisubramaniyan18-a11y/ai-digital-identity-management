@@ -33,6 +33,15 @@ app.use(express.urlencoded({ extended: true }));
 app.use(morgan(env.nodeEnv === 'development' ? 'dev' : 'combined'));
 app.use('/api', globalLimiter);
 
+// Backwards compatibility: some deployed frontends call the API without the
+// /api prefix (e.g. VITE_API_URL=https://...onrender.com). Route those too.
+app.use((req, res, next) => {
+  if (req.path && !req.path.startsWith('/api/')) {
+    req.url = '/api' + req.url;
+  }
+  next();
+});
+
 app.get('/api/health', (req, res) => {
   res.json({ success: true, message: 'AI Digital Identity API is healthy', timestamp: new Date().toISOString() });
 });
