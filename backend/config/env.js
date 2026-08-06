@@ -31,6 +31,7 @@ const env = {
     user: process.env.SMTP_USER,
     pass: process.env.SMTP_PASS,
     from: process.env.MAIL_FROM || 'AI Digital Identity <no-reply@system.io>',
+    timeoutMs: parseInt(process.env.SMTP_TIMEOUT_MS || '8000', 10),
   },
 
   twilio: {

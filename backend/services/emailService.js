@@ -15,6 +15,9 @@ function getTransporter() {
     port: env.smtp.port,
     secure: env.smtp.port === 465,
     auth: { user: env.smtp.user, pass: env.smtp.pass },
+    connectionTimeout: env.smtp.timeoutMs,
+    greetingTimeout: env.smtp.timeoutMs,
+    socketTimeout: env.smtp.timeoutMs,
   });
   return transporter;
 }
